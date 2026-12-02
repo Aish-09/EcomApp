@@ -367,6 +367,9 @@ app.get('/api/orders/my-orders', auth, (req, res) => {
   res.json(enriched);
 });
 
+app.get('/qa-lab.html', (req, res) => res.sendFile(path.join(__dirname, 'public', 'qa-lab.html')));
+app.get('/payment-frame.html', (req, res) => res.sendFile(path.join(__dirname, 'public', 'payment-frame.html')));
+
 // ==========================================
 // 9. REVIEWS APIS
 // ==========================================
