@@ -65,10 +65,10 @@ app.post('/api/auth/login', (req, res) => {
   const { email, password } = req.body;
   if (!email || !password) return res.status(400).json({ error: 'Both email and password are required.' });
 
-  const user = db.prepare('SELECT id, name, email FROM users WHERE LOWER(email) = LOWER(?) AND password = ?').get(email.trim(), password);
+  const user = db.prepare('SELECT id, name, email, role FROM users WHERE LOWER(email) = LOWER(?) AND password = ?').get(email.trim(), password);
   if (!user) return res.status(401).json({ error: 'Incorrect email or password. Please verify your credentials.' });
 
-  const token = jwt.sign({ id: user.id, email: user.email, name: user.name }, JWT_SECRET, { expiresIn: '6h' });
+  const token = jwt.sign({ id: user.id, email: user.email, name: user.name, role: user.role }, JWT_SECRET, { expiresIn: '6h' });
   res.json({ message: 'Login successful', token, user });
 });
 
@@ -76,12 +76,16 @@ app.post('/api/auth/login', (req, res) => {
 // 2. CATALOG & DETAILS APIS
 // ==========================================
 app.get('/api/products', (req, res) => {
-  const { category, query } = req.query;
+  const { category, query, sort } = req.query;
   let sql = 'SELECT * FROM products WHERE 1=1';
   const params = [];
 
   if (category) { sql += ' AND LOWER(category) = LOWER(?)'; params.push(category); }
   if (query) { sql += ' AND LOWER(name) LIKE LOWER(?)'; params.push(`%${query}%`); }
+
+  if (sort === 'price_asc') sql += ' ORDER BY price ASC';
+  else if (sort === 'price_desc') sql += ' ORDER BY price DESC';
+  else if (sort === 'rating_desc') sql += ' ORDER BY rating DESC';
 
   const rows = db.prepare(sql).all(...params).map(r => ({
     ...r,
@@ -369,6 +373,26 @@ app.get('/api/orders/my-orders', auth, (req, res) => {
 
 app.get('/qa-lab.html', (req, res) => res.sendFile(path.join(__dirname, 'public', 'qa-lab.html')));
 app.get('/payment-frame.html', (req, res) => res.sendFile(path.join(__dirname, 'public', 'payment-frame.html')));
+
+// Topic: IDOR / Header & URL Modification (route.continue) + Payload Mutation (route.fetch)
+app.get('/api/account/profile/:userId', (req, res) => {
+  const { userId } = req.params;
+  const requesterRole = req.headers['x-qa-role'] || 'guest';
+
+  // If a test modifies the URL to another user ID without admin role, return 403 Forbidden
+  if (userId !== 'usr-1' && requesterRole !== 'admin') {
+    return res.status(403).json({
+      error: `403 Forbidden: Access to profile '${userId}' is denied for role '${requesterRole}'.`
+    });
+  }
+
+  res.json({
+    userId,
+    name: 'Demo Shopper',
+    tier: 'Standard',
+    walletBalance: 500
+  });
+});
 
 // ==========================================
 // 9. REVIEWS APIS

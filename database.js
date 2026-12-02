@@ -12,7 +12,8 @@ db.exec(`
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL
+    password TEXT NOT NULL,
+    role TEXT DEFAULT 'customer'
   );
 
   CREATE TABLE IF NOT EXISTS products (
@@ -73,6 +74,7 @@ const seedData = () => {
     VALUES (?, ?, ?, ?)
   `);
   insertUser.run('usr-1', 'Demo Shopper', 'shopper@test.com', 'Pass@123');
+  insertUser.run('usr-admin', 'Store Admin', 'admin@test.com', 'Admin@123', 'admin');
 
   const initialProducts = [
     [

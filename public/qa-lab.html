@@ -1,39 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BazaarCom — QA Automation Practice Lab</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    header { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
-    header a { color: #38bdf8; text-decoration: none; margin-left: 16px; font-weight: 600; }
-    .container { max-width: 1200px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .card h3 { margin-top: 0; font-size: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; color: #1e293b; }
-    .badge { background: #e0f2fe; color: #0369a1; font-size: 11px; padding: 2px 8px; border-radius: 99px; float: right; }
-    button { background: #2563eb; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; margin: 4px 4px 4px 0; }
-    button:hover { background: #1d4ed8; }
-    button.secondary { background: #475569; }
-    button.danger { background: #dc2626; }
-    input, select { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; margin: 4px 0; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
-    th, td { border: 1px solid #e2e8f0; padding: 8px; text-align: left; }
-    th { background: #f1f5f9; }
-    .product { border: 1px solid #e2e8f0; padding: 8px; margin: 6px 0; border-radius: 6px; display: flex; justify-content: space-between; cursor: pointer; }
-    .product:hover { background: #f1f5f9; }
-    .status-box { margin-top: 8px; padding: 8px; background: #f1f5f9; border-radius: 6px; font-size: 12px; font-family: monospace; }
-    .hidden-secret { display: none; }
-    iframe { width: 100%; height: 115px; border: 1px solid #cbd5e1; border-radius: 8px; }
-    .dnd-zone { display: flex; gap: 12px; margin-top: 8px; }
-    .drop-box { flex: 1; min-height: 64px; border: 2px dashed #94a3b8; border-radius: 8px; padding: 8px; background: #f8fafc; }
-    .drag-card { background: #2563eb; color: #fff; padding: 8px 10px; border-radius: 6px; cursor: grab; font-size: 13px; font-weight: 600; text-align: center; }
-    .tooltip-wrapper { position: relative; display: inline-block; margin-top: 6px; }
-    .tooltip-text { visibility: hidden; background: #0f172a; color: #fff; font-size: 12px; padding: 6px 10px; border-radius: 6px; position: absolute; z-index: 10; top: 110%; left: 0; white-space: nowrap; }
-    .tooltip-wrapper:hover .tooltip-text { visibility: visible; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      background: #f8fafc;
+      color: #0f172a;
+    }
 
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      color: #38bdf8;
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 16px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+      color: #1e293b;
+    }
+
+    .badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      float: right;
+    }
+
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      margin: 4px 4px 4px 0;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button.secondary {
+      background: #475569;
+    }
+
+    button.danger {
+      background: #dc2626;
+    }
+
+    input,
+    select {
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      margin: 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+    }
+
+    .product {
+      border: 1px solid #e2e8f0;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .product:hover {
+      background: #f1f5f9;
+    }
+
+    .status-box {
+      margin-top: 8px;
+      padding: 8px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: monospace;
+    }
+
+    .hidden-secret {
+      display: none;
+    }
+
+    iframe {
+      width: 100%;
+      height: 115px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .dnd-zone {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .drop-box {
+      flex: 1;
+      min-height: 64px;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 8px;
+      background: #f8fafc;
+    }
+
+    .drag-card {
+      background: #2563eb;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: grab;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .tooltip-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    .tooltip-text {
+      visibility: hidden;
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      position: absolute;
+      z-index: 10;
+      top: 110%;
+      left: 0;
+      white-space: nowrap;
+    }
+
+    .tooltip-wrapper:hover .tooltip-text {
+      visibility: visible;
+    }
+
+    /* Custom Modal, Toast & Cookie Banner */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 380px;
+      width: 90%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast-popup {
+      display: none;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #0f766e;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      z-index: 60;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+    }
   </style>
 </head>
+
 <body>
   <header>
     <div><strong>BazaarCom QA Automation Lab</strong> (All 32 Playwright Scenarios)</div>
@@ -46,15 +263,20 @@
 
   <div class="container">
     <!-- 1 & 2. Product List Validation & Dynamic Filtering -->
+    <!-- 1 & 2. Product List Validation, Dynamic Filter & Price Sorting -->
     <div class="card">
-      <h3>1 & 2. Product List & Dynamic Filter <span class="badge">Locators / Loops</span></h3>
-      <input type="text" id="product-filter" placeholder="Filter products (e.g. Laptop)..." />
+      <h3>1 & 2. Product List, Filter & Sort <span class="badge">Locators / Sort</span></h3>
+      <div style="display:flex; gap:8px; margin-bottom:6px;">
+        <input type="text" id="product-filter" placeholder="Filter products (e.g. Laptop)..." style="flex:1;" />
+        <select id="product-sort" aria-label="Sort Products">
+          <option value="default">Sort: Default</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating_desc">Rating: High to Low</option>
+        </select>
+      </div>
       <div id="product-list"></div>
       <div id="selected-product-detail" class="status-box">Click any product above to inspect details</div>
-      <!-- 25. Nested / Isolated Iframe Handling -->
-    <div class="card">
-      <h3>25. Isolated Iframe Handling <span class="badge">frameLocator()</span></h3>
-      <iframe id="payment-iframe" name="payment-iframe" src="/payment-frame.html" title="Payment Gateway Frame"></iframe>
     </div>
 
     <!-- 26. Shadow DOM Encapsulation -->
@@ -85,109 +307,164 @@
       <button type="button" onclick="readStorageState()">Check Injected Session</button>
       <div id="storage-status" class="status-box">Session Token: None</div>
     </div>
-    </div>
+  </div>
 
-    <!-- 3. Table Validation -->
-    <div class="card">
-      <h3>3. User Data Table <span class="badge">Table Rows</span></h3>
-      <table id="users-table">
-        <thead>
-          <tr><th>Name</th><th>Age</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="name">Alice</td><td class="age">24</td><td class="status">Inactive</td></tr>
-          <tr><td class="name">John</td><td class="age">32</td><td class="status">Active</td></tr>
-          <tr><td class="name">Bob</td><td class="age">29</td><td class="status">Pending</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <!-- 3. Table Validation -->
+  <div class="card">
+    <h3>3. User Data Table <span class="badge">Table Rows</span></h3>
+    <table id="users-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name">Alice</td>
+          <td class="age">24</td>
+          <td class="status">Inactive</td>
+        </tr>
+        <tr>
+          <td class="name">John</td>
+          <td class="age">32</td>
+          <td class="status">Active</td>
+        </tr>
+        <tr>
+          <td class="name">Bob</td>
+          <td class="age">29</td>
+          <td class="status">Pending</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-    <!-- 4 & 5. Multi-Element Checkboxes & Dropdowns -->
-    <div class="card">
-      <h3>4 & 5. Checkboxes & Dropdown <span class="badge">Form Controls</span></h3>
-      <div>
-        <label><input type="checkbox" class="feature-cb" value="Notifications" /> Email Alerts</label><br/>
-        <label><input type="checkbox" class="feature-cb" value="2FA" /> Two-Factor Auth</label><br/>
-        <label><input type="checkbox" class="feature-cb" value="Beta" /> Beta Features</label>
+  <!-- 4 & 5. Multi-Element Checkboxes & Dropdowns -->
+  <div class="card">
+    <h3>4 & 5. Checkboxes & Dropdown <span class="badge">Form Controls</span></h3>
+    <div>
+      <label><input type="checkbox" class="feature-cb" value="Notifications" /> Email Alerts</label><br />
+      <label><input type="checkbox" class="feature-cb" value="2FA" /> Two-Factor Auth</label><br />
+      <label><input type="checkbox" class="feature-cb" value="Beta" /> Beta Features</label>
+    </div>
+    <hr />
+    <label for="dropdown">Select Role:</label>
+    <select id="dropdown">
+      <option value="option1">Option 1 - QA Engineer</option>
+      <option value="option2">Option 2 - SDET Lead</option>
+      <option value="option3">Option 3 - DevOps</option>
+    </select>
+  </div>
+
+  <!-- 6, 16 & 17. File Upload, File Download & PDF Download -->
+  <div class="card">
+    <h3>6, 16 & 17. Upload, Download & PDF <span class="badge">File I/O</span></h3>
+    <input type="file" id="file-upload-input" />
+    <div class="file-name status-box">No file selected</div>
+    <hr />
+    <button id="download-txt-btn" onclick="downloadSampleTxt()">Download Summary (.txt)</button>
+    <a href="/api/qa/sample-brochure.pdf" download="bazaar-qa-brochure.pdf">
+      <button type="button" class="secondary">Download PDF Brochure</button>
+    </a>
+  </div>
+
+  <!-- 7 & 20. Network Interception & Third-Party API Failure Mocking -->
+  <div class="card">
+    <h3>7 & 20. Network Interception & Failure <span class="badge">page.route()</span></h3>
+    <button id="fetch-users-btn" onclick="loadUsersFromApi()">Fetch /api/users</button>
+    <button id="gateway-btn" class="secondary" onclick="testGatewayHandshake()">Test Payment Gateway</button>
+    <div id="users-api-output" class="status-box">
+      <span class="user">Waiting for API call...</span>
+    </div>
+  </div>
+
+  <!-- 8 & 11. Flaky Retry Button & Delayed Element -->
+  <div class="card">
+    <h3>8 & 11. Flaky Click & Delayed Element <span class="badge">Auto-Wait</span></h3>
+    <button id="flaky-btn" onclick="handleFlakyClick()">Flaky Action (Fails First 2 Clicks)</button>
+    <button class="secondary" onclick="spawnDelayedElement()">Spawn Element (2.5s delay)</button>
+    <div id="delayed-container" class="status-box">No delayed element yet</div>
+  </div>
+
+  <!-- 9. Pagination Handling -->
+  <div class="card">
+    <h3>9. Paginated Catalog <span class="badge">Pagination</span></h3>
+    <div id="paginated-list"></div>
+    <div style="margin-top:8px;">
+      <button id="prev-page" onclick="changePage(-1)">Prev</button>
+      <span id="page-indicator">Page 1</span>
+      <button id="next-page" onclick="changePage(1)">Next</button>
+    </div>
+  </div>
+
+  <!-- 15, 21, 22, 23 & 24. Tabs, Broken Links, Console Error, Hidden El & Dialogs -->
+  <div class="card">
+    <h3>15 & 21–24. Tabs, Dialogs, Hidden & Errors <span class="badge">Browser APIs</span></h3>
+    <a href="/product-details.html?id=prod-101" target="_blank">Open</a> (New Tab) |
+    <a href="/non-existent-broken-page-404" class="test-link">Broken Link</a>
+    <div style="margin-top:8px;">
+      <button onclick="triggerNativeDialog()">Trigger Confirm Dialog</button>
+      <button class="danger" onclick="triggerConsoleError()">Trigger Console Error</button>
+      <button class="secondary" onclick="toggleHiddenElement()">Toggle Hidden Element</button>
+    </div>
+    <div id="dialog-result" class="status-box">Dialog result: pending</div>
+    <div id="hidden-banner" class="hidden-secret status-box">Secret Promo Code: PLAYWRIGHT2026</div>
+  </div>
+
+  <!-- 18 & 19. Email OTP Automation & OAuth Flow -->
+  <div class="card">
+    <h3>18 & 19. Email OTP & OAuth 2.0 Flow <span class="badge">Auth Flows</span></h3>
+    <input type="email" id="otp-email" value="shopper@test.com" />
+    <button id="send-otp-btn" onclick="requestOtp()">Send OTP</button>
+    <div id="otp-inbox-preview" class="status-box">Mock Inbox: Empty</div>
+    <input type="text" id="otp-code-input" placeholder="Enter 6-digit OTP" />
+    <button id="verify-otp-btn" onclick="verifyOtp()">Verify OTP</button>
+    <hr />
+    <a href="/api/auth/oauth/mock-provider?redirect_uri=/qa-lab.html">
+      <button type="button" class="secondary">Login with Bazaar OAuth</button>
+    </a>
+    <div id="oauth-status" class="status-box">OAuth Status: Not authenticated</div>
+  </div>
+  <!-- 29. Custom Modals, Toast Popups & Cookie Banners -->
+  <div class="card">
+    <h3>29. Modals, Toasts & Banners <span class="badge">Overlay UI</span></h3>
+    <button type="button" id="open-confirm-modal-btn" onclick="openConfirmModal()">Open Confirmation Modal</button>
+    <button type="button" id="trigger-toast-btn" class="secondary" onclick="showToastPopup()">Trigger Toast
+      Popup</button>
+    <div id="modal-action-status" class="status-box">Modal Status: Closed</div>
+  </div>
+  </div> <!-- End of .container -->
+
+  <!-- Custom DOM Confirmation Modal -->
+  <div id="custom-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h4 id="modal-title" style="margin-top:0;">Confirm Action</h4>
+      <p style="font-size:13px; color:#475569;">Are you sure you want to permanently submit this order?</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button type="button" id="modal-cancel-btn" class="secondary"
+          onclick="closeConfirmModal('Cancelled')">Cancel</button>
+        <button type="button" id="modal-confirm-btn" onclick="closeConfirmModal('Confirmed')">Yes, Confirm</button>
       </div>
-      <hr/>
-      <label for="dropdown">Select Role:</label>
-      <select id="dropdown">
-        <option value="option1">Option 1 - QA Engineer</option>
-        <option value="option2">Option 2 - SDET Lead</option>
-        <option value="option3">Option 3 - DevOps</option>
-      </select>
     </div>
+  </div>
 
-    <!-- 6, 16 & 17. File Upload, File Download & PDF Download -->
-    <div class="card">
-      <h3>6, 16 & 17. Upload, Download & PDF <span class="badge">File I/O</span></h3>
-      <input type="file" id="file-upload-input" />
-      <div class="file-name status-box">No file selected</div>
-      <hr/>
-      <button id="download-txt-btn" onclick="downloadSampleTxt()">Download Summary (.txt)</button>
-      <a href="/api/qa/sample-brochure.pdf" download="bazaar-qa-brochure.pdf">
-        <button type="button" class="secondary">Download PDF Brochure</button>
-      </a>
-    </div>
+  <!-- Auto-Dismiss Toast Popup -->
+  <div id="toast-notification" class="toast-popup" role="alert">Item successfully synced to warehouse!</div>
 
-    <!-- 7 & 20. Network Interception & Third-Party API Failure Mocking -->
-    <div class="card">
-      <h3>7 & 20. Network Interception & Failure <span class="badge">page.route()</span></h3>
-      <button id="fetch-users-btn" onclick="loadUsersFromApi()">Fetch /api/users</button>
-      <button id="gateway-btn" class="secondary" onclick="testGatewayHandshake()">Test Payment Gateway</button>
-      <div id="users-api-output" class="status-box">
-        <span class="user">Waiting for API call...</span>
-      </div>
-    </div>
+  <!-- Dismissible Cookie Consent Banner -->
+  <div id="cookie-consent-banner" class="cookie-banner" role="region" aria-label="Cookie Consent">
+    <span style="font-size:13px;">We use cookies to personalize your BazaarCom shopping experience.</span>
+    <button type="button" id="accept-cookies-btn" data-testid="btn-accept-cookies"
+      onclick="dismissCookieBanner()">Accept All</button>
+  </div>
 
-    <!-- 8 & 11. Flaky Retry Button & Delayed Element -->
-    <div class="card">
-      <h3>8 & 11. Flaky Click & Delayed Element <span class="badge">Auto-Wait</span></h3>
-      <button id="flaky-btn" onclick="handleFlakyClick()">Flaky Action (Fails First 2 Clicks)</button>
-      <button class="secondary" onclick="spawnDelayedElement()">Spawn Element (2.5s delay)</button>
-      <div id="delayed-container" class="status-box">No delayed element yet</div>
-    </div>
-
-    <!-- 9. Pagination Handling -->
-    <div class="card">
-      <h3>9. Paginated Catalog <span class="badge">Pagination</span></h3>
-      <div id="paginated-list"></div>
-      <div style="margin-top:8px;">
-        <button id="prev-page" onclick="changePage(-1)">Prev</button>
-        <span id="page-indicator">Page 1</span>
-        <button id="next-page" onclick="changePage(1)">Next</button>
-      </div>
-    </div>
-
-    <!-- 15, 21, 22, 23 & 24. Tabs, Broken Links, Console Error, Hidden El & Dialogs -->
-    <div class="card">
-      <h3>15 & 21–24. Tabs, Dialogs, Hidden & Errors <span class="badge">Browser APIs</span></h3>
-      <a href="/product-details.html?id=prod-101" target="_blank">Open</a> (New Tab) |
-      <a href="/non-existent-broken-page-404" class="test-link">Broken Link</a>
-      <div style="margin-top:8px;">
-        <button onclick="triggerNativeDialog()">Trigger Confirm Dialog</button>
-        <button class="danger" onclick="triggerConsoleError()">Trigger Console Error</button>
-        <button class="secondary" onclick="toggleHiddenElement()">Toggle Hidden Element</button>
-      </div>
-      <div id="dialog-result" class="status-box">Dialog result: pending</div>
-      <div id="hidden-banner" class="hidden-secret status-box">Secret Promo Code: PLAYWRIGHT2026</div>
-    </div>
-
-    <!-- 18 & 19. Email OTP Automation & OAuth Flow -->
-    <div class="card">
-      <h3>18 & 19. Email OTP & OAuth 2.0 Flow <span class="badge">Auth Flows</span></h3>
-      <input type="email" id="otp-email" value="shopper@test.com" />
-      <button id="send-otp-btn" onclick="requestOtp()">Send OTP</button>
-      <div id="otp-inbox-preview" class="status-box">Mock Inbox: Empty</div>
-      <input type="text" id="otp-code-input" placeholder="Enter 6-digit OTP" />
-      <button id="verify-otp-btn" onclick="verifyOtp()">Verify OTP</button>
-      <hr/>
-      <a href="/api/auth/oauth/mock-provider?redirect_uri=/qa-lab.html">
-        <button type="button" class="secondary">Login with Bazaar OAuth</button>
-      </a>
-      <div id="oauth-status" class="status-box">OAuth Status: Not authenticated</div>
-    </div>
+  <!-- 30. Live Response Mutation (route.fetch) & IDOR Header/URL Tampering (route.continue) -->
+  <div class="card">
+    <h3>30. Route Fetch & Continue (IDOR) <span class="badge">route.fetch / continue</span></h3>
+    <button type="button" id="load-profile-btn" onclick="loadAccountProfile()">Load Account Profile</button>
+    <div id="profile-output" class="status-box">Profile: Not loaded</div>
+  </div>
   </div>
 
   <script>
@@ -195,6 +472,30 @@
     let currentPage = 1;
     let totalPages = 1;
     let flakyAttempts = 0;
+
+    // 29. Custom Modal, Toast & Cookie Banner Handlers
+    function openConfirmModal() {
+      document.getElementById('custom-modal-backdrop').classList.add('open');
+    }
+
+    function closeConfirmModal(outcome) {
+      document.getElementById('custom-modal-backdrop').classList.remove('open');
+      document.getElementById('modal-action-status').textContent = `Modal Status: ${outcome}`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeConfirmModal('Dismissed via Escape');
+    });
+
+    function showToastPopup() {
+      const toast = document.getElementById('toast-notification');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    function dismissCookieBanner() {
+      document.getElementById('cookie-consent-banner').style.display = 'none';
+    }
 
     // Load products from existing /api/products
     async function initCatalog() {
@@ -266,6 +567,17 @@
       } catch (err) {
         document.getElementById('users-api-output').textContent = 'Gateway Unavailable (Fallback Active)';
       }
+    }
+
+    async function loadAccountProfile() {
+      const res = await fetch('/api/account/profile/usr-1');
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('profile-output').textContent = data.error;
+        return;
+      }
+      document.getElementById('profile-output').textContent =
+        `User: ${data.name} | Tier: ${data.tier} | Wallet: ₹${data.walletBalance}`;
     }
 
     // Flaky & Delayed Elements
@@ -389,6 +701,20 @@
         document.getElementById('dnd-status').textContent = 'Ticket Status: Escalated';
       }
     });
+    async function applyFilterAndSort() {
+      const query = document.getElementById('product-filter').value;
+      const sort = document.getElementById('product-sort').value;
+      const params = new URLSearchParams();
+      if (query) params.set('query', query);
+      if (sort && sort !== 'default') params.set('sort', sort);
+
+      const res = await fetch(`/api/products?${params.toString()}`);
+      const filtered = await res.json();
+      renderProducts(filtered);
+    }
+
+    document.getElementById('product-filter').addEventListener('input', applyFilterAndSort);
+    document.getElementById('product-sort').addEventListener('change', applyFilterAndSort);
 
     // 28. Read localStorage state (verifies page.addInitScript() preload)
     function readStorageState() {
@@ -418,4 +744,5 @@
     initCatalog();
   </script>
 </body>
+
 </html>
