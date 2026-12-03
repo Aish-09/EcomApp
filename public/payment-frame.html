@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; background: #f1f5f9; color: #0f172a; }
+    .box { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; }
+    input { padding: 6px 10px; border: 1px solid #94a3b8; border-radius: 6px; font-size: 13px; width: 140px; }
+    button { background: #0f766e; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; margin-left: 6px; }
+    #iframe-status { margin-top: 8px; font-size: 12px; font-family: monospace; color: #0f766e; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">Secure Payment Gateway (Isolated Iframe)</div>
+    <input type="password" id="iframe-pin-input" placeholder="Enter 4-digit PIN" maxlength="4" />
+    <button id="iframe-verify-btn" onclick="verifyPin()">Authorize PIN</button>
+    <div id="iframe-status">Status: Waiting for PIN</div>
+  </div>
+  <script>
+    function verifyPin() {
+      const pin = document.getElementById('iframe-pin-input').value;
+      document.getElementById('iframe-status').textContent =
+        pin.length === 4 ? `Authorized inside Iframe (PIN: ${pin})` : 'Error: Enter 4 digits';
+    }
+  </script>
+</body>
+</html>
